@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apice Labs — Games & Apps</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card-bg: #171a21;
+      --border: #262b36;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --games-start: #a855f7;
+      --games-end: #f97316;
+      --apps-start: #22d3ee;
+      --apps-end: #6366f1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header / Parent Brand */
+    header {
+      text-align: center;
+      padding: 56px 0 44px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-logo-main {
+      height: 88px;
+      width: auto;
+      object-fit: contain;
+      margin-bottom: 16px;
+      border-radius: 12px;
+    }
+
+    .logo-title {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      background: linear-gradient(90deg, var(--apps-start), var(--apps-end), var(--games-start));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Divisions Grid */
+    main {
+      flex: 1;
+      padding: 48px 0 64px;
+    }
+
+    .divisions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    @media (max-width: 768px) {
+      .divisions {
+        grid-template-columns: 1fr;
+      }
+      .logo-title {
+        font-size: 2.2rem;
+      }
+    }
+
+    .division-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .division-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+    }
+
+    .division-logo {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    .division-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .games .division-tag { color: var(--games-end); }
+    .apps .division-tag { color: var(--apps-start); }
+
+    .division-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .games .division-title {
+      background: linear-gradient(90deg, var(--games-start), var(--games-end));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .apps .division-title {
+      background: linear-gradient(90deg, var(--apps-start), var(--apps-end));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Project Items */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .project-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .games .project-item:hover {
+      border-color: var(--games-start);
+      transform: translateY(-2px);
+    }
+
+    .apps .project-item:hover {
+      border-color: var(--apps-start);
+      transform: translateY(-2px);
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .game-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .project-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .project-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn:hover { opacity: 0.88; }
+
+    .btn-games {
+      background: linear-gradient(90deg, var(--games-start), var(--games-end));
+      color: #ffffff;
+    }
+
+    .btn-apps {
+      background: linear-gradient(90deg, var(--apps-start), var(--apps-end));
+      color: #0f1115;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: transparent;
+    }
+
+    .placeholder {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-style: italic;
+      padding: 12px 0;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: var(--apps-start);
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <img class="brand-logo-main" src="assets/apice-labs.png" alt="Apice Labs Logo">
+      <h1 class="logo-title">APICE LABS</h1>
+      <p>Sviluppo mobile-first Android &amp; B2C. Esplora i giochi e le applicazioni delle nostre due divisioni.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="divisions">
+
+        <!-- APICE GAMES -->
+        <section class="division-card games">
+          <div class="division-header">
+            <img class="division-logo" src="assets/apice-games.png" alt="Apice Games Logo">
+            <div>
+              <span class="division-tag">Mobile Gaming Division</span>
+              <h2 class="division-title">APICE GAMES</h2>
+            </div>
+          </div>
+
+          <div class="project-list">
+            <article class="project-item">
+              <div class="project-top">
+                <img class="game-icon" src="assets/ironwave-icon.png" alt="Iron Wave Icon">
+                <div>
+                  <div class="project-name">Iron Wave</div>
+                  <p class="project-desc">Battaglia navale tattica per Android. Affonda la flotta nemica, sfida le onde e conquista il mare.</p>
+                </div>
+              </div>
+              <div class="project-links">
+                <a class="btn btn-games" href="ironwave/privacy.html">Privacy Policy</a>
+                <!-- Quando sarà pubblicato su Google Play, scommenta e inserisci il link -->
+                <!-- <a class="btn btn-outline" href="https://play.google.com/store/apps/details?id=com.apicegames.ironwave" target="_blank">Google Play</a> -->
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- APICE APPS -->
+        <section class="division-card apps">
+          <div class="division-header">
+            <img class="division-logo" src="assets/apice-apps.png" alt="Apice Apps Logo">
+            <div>
+              <span class="division-tag">B2C Mobile Applications</span>
+              <h2 class="division-title">APICE APPS</h2>
+            </div>
+          </div>
+
+          <div class="project-list">
+            <p class="placeholder">Nuove applicazioni in arrivo. Torna a trovarci presto.</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Apice Labs &middot; Contatti: <a href="mailto:tuaemail@esempio.com">tuaemail@esempio.com</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
